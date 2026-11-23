@@ -10,6 +10,22 @@ import './HomePage.dc.css';
 import Phone from './Phone';
 import HeroFilm from './HeroFilm';
 
+// The free Fulfilment check-in lives on the AOH site; the home page links to it
+// (new tab) from a small pentagon of the five pillars, in the order listed above it:
+// an even shape with a question mark, since nobody knows their own shape yet.
+const CHECKIN = 'https://artistry-of-humanity.com/fulfilment-check-in';
+const CI = { c: 160, r: 104 };
+const ciAt = (i, f) => { const a = (-90 + 72 * i) * Math.PI / 180; return [CI.c + Math.cos(a) * CI.r * f, CI.c + Math.sin(a) * CI.r * f]; };
+const ciPts = fs => fs.map((f, i) => ciAt(i, f).map(n => n.toFixed(1)).join(',')).join(' ');
+const CI_PILLARS = [
+  { tint: '#A9DDB4', paths: ['M3 12 H8 L10.5 7 L13.5 16 L15.5 12 H21'] },
+  { tint: '#C4BEEE', paths: ['M12 3.5 C14.8 7 17 9.2 17 12.6 A5 5 0 0 1 7 12.6 C7 10.8 7.8 9.3 9 7.8 C9.6 9 10.4 9.8 11.2 10.2 C10.9 8 11.2 5.8 12 3.5 Z'] },
+  { tint: '#F0BDB5', paths: ['M12 19 C7 15 4.5 12.4 4.5 9.4 C4.5 7 6.3 5.2 8.6 5.2 C10 5.2 11.3 6 12 7.2 C12.7 6 14 5.2 15.4 5.2 C17.7 5.2 19.5 7 19.5 9.4 C19.5 12.4 17 15 12 19 Z'] },
+  { tint: '#F2DAAC', paths: ['M3.4 19.4 C3.4 15.8 5.9 14.1 9 14.1 C12.1 14.1 14.6 15.8 14.6 19.4', 'M16.4 15.4 C18.9 15.7 20.6 17.2 20.6 19.4', 'M5.8 8.5 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0', 'M14.2 10.3 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0'] },
+  { tint: '#AAD7E3', paths: ['M3 9 C6 6.5 9 6.5 12 9 C15 11.5 18 11.5 21 9', 'M3 15 C6 12.5 9 12.5 12 15 C15 17.5 18 17.5 21 15'] },
+];
+const CI_EVEN = [.6, .6, .6, .6, .6];
+
 class HomePage extends React.Component {
   state = { narrow: false, roomy: true, menu: false, screen: 'film', picked: false, srcOpen: false };
   rootRef = React.createRef(); viewRef = React.createRef(); trackRef = React.createRef();
@@ -1079,6 +1095,38 @@ class HomePage extends React.Component {
               <div style={s(`position:relative`)}><Phone screen={V.phoneScreen} onLight={true} /></div>
             </div>
           </div>
+        </div>
+      </section>
+      <section id="check-in" style={s(`position:relative;z-index:1;margin-top:calc(-1 * clamp(40px,5.5vw,80px));border-radius:clamp(48px,7vw,104px) clamp(28px,4vw,56px) 0 0 / clamp(36px,5vw,72px) clamp(24px,3.5vw,48px) 0 0;background:#F4F2E6;overflow:hidden`)}>
+        <div aria-hidden="true" style={s(`position:absolute;right:-14%;top:-30%;width:62%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(217,234,110,.3),rgba(217,234,110,0) 70%);pointer-events:none`)}></div>
+        <div style={s(`position:relative;max-width:1200px;margin:0 auto;padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px);box-sizing:border-box;padding-top:clamp(72px,9vw,120px);padding-bottom:clamp(112px,13vw,184px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:clamp(40px,6vw,88px)`)}>
+          <div style={s(`flex:1 1 400px;min-width:0;max-width:560px`)}>
+            <span style={s(`font:600 11px 'DM Sans',sans-serif;letter-spacing:2.4px;text-transform:uppercase;color:rgba(20,35,26,.6)`)}>Try it yourself · free</span>
+            <h2 style={s(`margin:14px 0 0;max-width:12em;font:400 clamp(34px,4.2vw,50px)/1.08 'DM Serif Display',serif;letter-spacing:-.6px;color:#14231A;text-wrap:balance`)}>Start with <span className="nrm-mark">yourself</span>.</h2>
+            <p style={s(`margin:22px 0 0;max-width:31em;font:400 clamp(17px,1.35vw,18px)/1.6 'DM Sans',sans-serif;color:rgba(20,35,26,.7);text-wrap:pretty`)}>
+              Take the Fulfilment check-in across the same five pillars. At the end, you get your full Fulfilment Report: your score in every pillar and practical things to try.
+            </p>
+            <a href={CHECKIN} target="_blank" rel="noopener" style={s(`display:inline-flex;align-items:center;gap:10px;height:54px;margin-top:32px;padding:0 24px 0 28px;border-radius:999px;background:linear-gradient(180deg,#E9F693,#D3E45F);color:#152213;font:600 15.5px 'DM Sans',sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 12px 32px rgba(217,234,110,.24)`)} className="hm-ac3e8255">
+              Take the check-in
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg>
+              <span style={s(`position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap`)}>(opens in a new tab)</span>
+            </a>
+          </div>
+          <a href={CHECKIN} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true" style={s(`flex:0 1 340px;min-width:0;max-width:340px;margin:0 auto;display:block`)}>
+            <svg viewBox="0 0 320 300" style={s(`display:block;width:100%;height:auto;overflow:visible`)}>
+              {[1 / 3, 2 / 3, 1].map(f => <polygon key={f} points={ciPts([f, f, f, f, f])} fill="none" stroke="rgba(20,35,26,.13)" strokeWidth="1" />)}
+              {CI_PILLARS.map((p, i) => { const [x, y] = ciAt(i, 1); return <line key={i} x1={CI.c} y1={CI.c} x2={x.toFixed(1)} y2={y.toFixed(1)} stroke="rgba(20,35,26,.08)" strokeWidth="1" />; })}
+              <polygon points={ciPts(CI_EVEN)} fill="rgba(217,234,110,.5)" stroke="#8FA62E" strokeWidth="2" strokeLinejoin="round" />
+              {CI_EVEN.map((f, i) => { const [x, y] = ciAt(i, f); return <circle key={i} cx={x.toFixed(1)} cy={y.toFixed(1)} r="3.5" fill="#8FA62E" />; })}
+              <text x={CI.c} y={CI.c + 2} textAnchor="middle" dominantBaseline="middle" fontFamily="'DM Serif Display', serif" fontSize="48" fill="#14231A">?</text>
+              {CI_PILLARS.map((p, i) => { const [x, y] = ciAt(i, 1.27); return (
+                <g key={i}>
+                  <circle cx={x.toFixed(1)} cy={y.toFixed(1)} r="19" fill="#16261B" />
+                  <g transform={`translate(${(x - 10.8).toFixed(1)} ${(y - 10.8).toFixed(1)}) scale(.9)`} fill="none" stroke={p.tint} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{p.paths.map(d => <path key={d} d={d} />)}</g>
+                </g>
+              ); })}
+            </svg>
+          </a>
         </div>
       </section>
       <section id="leaders" style={s(`position:relative;z-index:1;margin-top:calc(-1 * clamp(40px,5.5vw,80px));border-radius:clamp(48px,7vw,104px) clamp(28px,4vw,56px) 0 0 / clamp(36px,5vw,72px) clamp(24px,3.5vw,48px) 0 0;background:#0F2015;color:#F4F2E6;overflow:hidden`)}>
