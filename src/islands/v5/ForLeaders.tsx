@@ -1104,14 +1104,14 @@ class ForLeaders extends React.Component {
           <div style={s(`display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(40px,5vw,72px);align-items:center`)}>
             <div style={s(`min-width:0;order:2`)}>
               <span style={s(`font:600 11px 'DM Sans',sans-serif;letter-spacing:2.4px;text-transform:uppercase;color:#DCEC85`)}>Psychosocial safety</span>
-              <h2 style={s(`margin:14px 0 0;max-width:15em;font:400 clamp(34px,4.2vw,50px)/1.08 'DM Serif Display',serif;letter-spacing:-.6px;color:#F6F4E9;text-wrap:balance`)}>Meet the law on psychosocial safety, and protect yourself.</h2>
+              <h2 style={s(`margin:14px 0 0;max-width:15em;font:400 clamp(34px,4.2vw,50px)/1.08 'DM Serif Display',serif;letter-spacing:-.6px;color:#F6F4E9;text-wrap:balance`)}>Spot psychosocial risks early, and keep a record of what you did.</h2>
               <p style={s(`margin:20px 0 0;max-width:30em;font:400 clamp(17px,1.35vw,18px)/1.6 'DM Sans',sans-serif;color:rgba(201,212,194,.9);text-wrap:pretty`)}>
-                Work health and safety laws increasingly cover psychosocial hazards, and they come down to four questions. nørma answers all four as you go.
+                Work health and safety laws increasingly cover psychosocial hazards. Managing them comes down to four questions, and nørma helps you work through all four as you go.
               </p>
             </div>
             <div style={s(`min-width:0;order:1`)}>
               <div style={s(`padding:clamp(22px,2.6vw,32px);border-radius:22px 30px 20px 32px / 30px 20px 32px 22px;background:linear-gradient(170deg,#FBFAF4,#F2F1E6 80%);box-shadow:0 40px 80px -40px rgba(0,0,0,.6),0 0 0 1px rgba(20,35,26,.06);color:#14231A`)}>
-                <span style={s(`font:600 10.5px 'DM Sans',sans-serif;letter-spacing:2.2px;text-transform:uppercase;color:rgba(20,35,26,.55)`)}>The 4 psychosocial duty questions · answered with nørma</span>
+                <span style={s(`font:600 10.5px 'DM Sans',sans-serif;letter-spacing:2.2px;text-transform:uppercase;color:rgba(20,35,26,.55)`)}>Four questions · in nørma</span>
                 <ol style={s(`list-style:none;margin:6px 0 0;padding:0`)}>
                   <li data-reveal="up" data-delay="0.00" style={s(`display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:12px;row-gap:12px;padding:20px 0;border-bottom:1px solid rgba(20,35,26,.08)`)}>
                     <span style={s(`grid-row:span 2;display:flex;flex-direction:column;gap:4px;padding-top:6px`)}><span style={s(`font:500 10px 'DM Mono',monospace;letter-spacing:1px;color:rgba(20,35,26,.45)`)}>3 OCT</span></span>
@@ -1168,7 +1168,7 @@ class ForLeaders extends React.Component {
                   </li>
                   <li data-reveal="up" data-delay="0.36" style={s(`display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:12px;row-gap:12px;padding:20px 0;`)}>
                     <span style={s(`grid-row:span 2;display:flex;flex-direction:column;gap:4px;padding-top:6px`)}></span>
-                    <span style={s(`font:400 clamp(22px,2.1vw,25px)/1.2 'DM Serif Display',serif;letter-spacing:-.2px;color:#14231A`)}>4. Can you prove it?</span>
+                    <span style={s(`font:400 clamp(22px,2.1vw,25px)/1.2 'DM Serif Display',serif;letter-spacing:-.2px;color:#14231A`)}>4. Can you show it?</span>
                     <span style={s(`display:flex;flex-direction:column;gap:16px;padding:16px 18px 18px;border-radius:12px 16px 12px 18px / 16px 12px 18px 12px;background:linear-gradient(160deg,rgba(217,234,110,.34),rgba(217,234,110,.14))`)}>
                       <span style={s(`display:flex;align-items:center;gap:14px`)}>
                         <span style={s(`flex:none;width:40px;height:40px;border-radius:52% 48% 50% 50% / 50% 54% 46% 50%;background:#D9EA6E;display:flex;align-items:center;justify-content:center;color:#152213`)}>
@@ -1179,7 +1179,7 @@ class ForLeaders extends React.Component {
                         </span>
                         <span style={s(`flex:1;min-width:0;display:flex;flex-direction:column;gap:4px`)}>
                           <span style={s(`font:600 10.5px 'DM Sans',sans-serif;letter-spacing:1.8px;text-transform:uppercase;white-space:nowrap;color:#4E7A2E`)}>Dated record</span>
-                          <span style={s(`font:400 clamp(19px,1.8vw,21px)/1.2 'DM Serif Display',serif;color:#14231A`)}>Proof you took accountability.</span>
+                          <span style={s(`font:400 clamp(19px,1.8vw,21px)/1.2 'DM Serif Display',serif;color:#14231A`)}>What you found, did and saw change.</span>
                         </span>
                       </span>
                       <span style={s(`position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px`)}>
